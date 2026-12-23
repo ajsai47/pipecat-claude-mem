@@ -1,0 +1,41 @@
+name: Publish pipecat-claude-mem
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          uv venv
+          uv pip install -e . pytest pytest-asyncio ruff
+
+      - name: Lint
+        run: uv run --no-sync ruff check .
+
+      - name: Run tests
+        run: uv run --no-sync pytest -v tests
+
+      - name: Build wheel and sdist
+        run: uv build
+
+      - name: Validate distributions
+        run: uvx twine check dist/*
+
+      - name: Publish to PyPI via OIDC Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@release/v1

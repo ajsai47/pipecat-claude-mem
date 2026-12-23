@@ -2,7 +2,7 @@
 
 Local-first, fail-open [Claude-Mem](https://github.com/thedotmack/claude-mem) memory service for [Pipecat](https://github.com/pipecat-ai/pipecat) voice agents.
 
-`pipecat-claude-mem` is maintained by the **Claude-Mem** team (`thedotmack`). It adds zero extra runtime dependencies beyond `pipecat-ai` itself, using Python's standard-library `sqlite3` for zero-daemon local persistence and Pipecat's bundled `aiohttp` and `pydantic` for optional Claude-Mem worker integration.
+`pipecat-claude-mem` is community-maintained under [`ajsai47/pipecat-claude-mem`](https://github.com/ajsai47/pipecat-claude-mem) for [Claude-Mem](https://github.com/thedotmack/claude-mem). It adds zero extra runtime dependencies beyond `pipecat-ai` itself, using Python's standard-library `sqlite3` for zero-daemon local persistence and Pipecat's bundled `aiohttp` and `pydantic` for optional Claude-Mem worker integration.
 
 ## Key Features
 
