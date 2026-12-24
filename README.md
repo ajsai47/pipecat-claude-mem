@@ -27,6 +27,25 @@ pip install pipecat-claude-mem
 
 Requires Python 3.11–3.14 and `pipecat-ai>=1.10.0`.
 
+## 30-Second Proof It Works
+
+Verify zero-daemon local persistence (`mode="local"`) with zero API keys:
+
+```bash
+python3 -c '
+import asyncio, tempfile, os
+from pipecat_claude_mem import ClaudeMemMemoryService
+
+async def main():
+    with tempfile.TemporaryDirectory() as d:
+        mem = ClaudeMemMemoryService(project="demo", user_id="u1", mode="local", db_path=os.path.join(d, "mem.db"))
+        await mem.add_memory("We switched to PostgreSQL 17.")
+        print(await mem.get_memories())
+
+asyncio.run(main())
+'
+```
+
 ## Usage
 
 Insert `ClaudeMemMemoryService` after the user context aggregator and before the LLM service:
@@ -114,4 +133,4 @@ Tested with **Pipecat v1.19.0** on Python 3.12 (compatible with `pipecat-ai>=1.1
 
 ## License
 
-BSD-2-Clause. See [LICENSE](LICENSE) for details.
+BSD-2-Clause. See [LICENSE](https://github.com/ajsai47/pipecat-claude-mem/blob/main/LICENSE) for details.
