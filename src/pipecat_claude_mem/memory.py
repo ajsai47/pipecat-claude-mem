@@ -288,7 +288,9 @@ class ClaudeMemMemoryService(FrameProcessor):
         """Initialize backend resources when the pipeline starts."""
         await super().setup(setup)
         if self.mode == "worker" and self._session is None:
-            self._session = aiohttp.ClientSession()
+            self._session = aiohttp.ClientSession(
+                headers={"User-Agent": "claude-mem-pipecat/0.1.1"}
+            )
             self._owns_session = True
         elif self.mode == "local":
             await asyncio.to_thread(self._ensure_sqlite)
@@ -354,7 +356,9 @@ class ClaudeMemMemoryService(FrameProcessor):
 
     def _ensure_http_session(self) -> aiohttp.ClientSession:
         if self._session is None or self._session.closed:
-            self._session = aiohttp.ClientSession()
+            self._session = aiohttp.ClientSession(
+                headers={"User-Agent": "claude-mem-pipecat/0.1.1"}
+            )
             self._owns_session = True
         return self._session
 
